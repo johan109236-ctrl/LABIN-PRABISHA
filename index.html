@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Be My Valentine? 💕</title>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(to bottom right, #ffd1dc, #ffb3c6);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      padding: 20px;
+    }
+
+    .container {
+      background: white;
+      border-radius: 20px;
+      padding: 50px 40px;
+      max-width: 500px;
+      width: 100%;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+      text-align: center;
+    }
+
+    .heart-icon {
+      font-size: 80px;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      font-size: 32px;
+      color: #333;
+      margin-bottom: 40px;
+      font-weight: 600;
+      line-height: 1.4;
+    }
+
+    .name {
+      color: #ff1744;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      align-items: center;
+      min-height: 60px;
+    }
+
+    button {
+      padding: 15px 40px;
+      font-size: 18px;
+      font-weight: 600;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    }
+
+    .yes-btn {
+      background: #ff1744;
+      color: white;
+    }
+
+    .yes-btn:hover {
+      background: #d50000;
+    }
+
+    .no-btn {
+      background: #f5f5f5;
+      color: #333;
+    }
+
+    .celebration {
+      display: none;
+    }
+
+    .celebration.active {
+      display: block;
+      animation: slideIn 0.5s ease;
+    }
+
+    @keyframes slideIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .celebration h2 {
+      font-size: 48px;
+      color: #ff1744;
+      margin-bottom: 20px;
+    }
+
+    .celebration-gif {
+      width: 100%;
+      max-width: 300px;
+      border-radius: 15px;
+      margin-top: 20px;
+    }
+
+    .message {
+      font-size: 20px;
+      color: #555;
+      margin-top: 20px;
+      font-style: italic;
+    }
+
+    .image-gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 15px;
+      margin-top: 30px;
+      padding: 20px 0;
+    }
+
+    .image-gallery img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      transition: transform 0.3s ease;
+    }
+
+    .image-gallery img:hover {
+      transform: scale(1.05);
+    }
+
+    #confettiCanvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 9999;
+    }
+
+    @media (max-width: 600px) {
+      .container {
+        padding: 40px 30px;
+      }
+      
+      h1 {
+        font-size: 26px;
+      }
+      
+      .name {
+        font-size: 30px;
+      }
+      
+      button {
+        padding: 12px 30px;
+        font-size: 16px;
+      }
+
+      .image-gallery {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+      }
+
+      .image-gallery img {
+        height: 150px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="confettiCanvas"></canvas>
+
+  <div class="container">
+    <div id="question">
+      <div class="heart-icon">💝</div>
+      <h1><span class="name">Prabisha</span>, will you be my Valentine?</h1>
+      
+      <div class="buttons" id="buttonContainer">
+        <button class="yes-btn" id="yesBtn">Yes! 💕</button>
+        <button class="no-btn" id="noBtn">No</button>
+      </div>
+    </div>
+
+    <div class="celebration" id="celebration">
+      <div class="heart-icon">❤️</div>
+      <h2>Yay! 🎉</h2>
+      
+      <div class="image-gallery">
+        <img src="1.jpeg" alt="Memory 1">
+        <img src="2.jpeg" alt="Memory 2">
+        <img src="3.jpeg" alt="Memory 3">
+        <img src="4.jpeg" alt="Memory 4">
+        <img src="5.jpeg" alt="Memory 5">
+        <img src="6.jpeg" alt="Memory 6">
+        <img src="7.jpeg" alt="Memory 7">
+      </div>
+      
+      <p class="message">Happy Valentines Day my love. You make everything easier and more natural. Its as if I were right where I should be. Thank you for your patience and your warmth in the way you see me even on my quiet days. Today and every day I choose you, and I treasure all the moments we have together.
+</p>
+    </div>
+  </div>
+
+  <script>
+    const yesBtn = document.getElementById('yesBtn');
+    const noBtn = document.getElementById('noBtn');
+    const question = document.getElementById('question');
+    const celebration = document.getElementById('celebration');
+    const canvas = document.getElementById('confettiCanvas');
+
+    let yesBtnScale = 1;
+
+    // Setup canvas
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    const confettiSettings = confetti.create(canvas, { resize: true });
+
+    // No button hover - grows yes button
+    let noAttempts = 0;
+    
+    function handleNoHover() {
+      noAttempts++;
+      yesBtnScale = Math.min(2, 1 + (noAttempts * 0.15));
+      yesBtn.style.transform = `scale(${yesBtnScale})`;
+    }
+
+    noBtn.addEventListener('mouseenter', handleNoHover);
+    noBtn.addEventListener('touchstart', (e) => {
+      e.preventDefault();
+      handleNoHover();
+    });
+
+    // Prevent no button click
+    noBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      handleNoHover();
+    });
+
+    // Yes button click
+    yesBtn.addEventListener('click', () => {
+      question.style.display = 'none';
+      celebration.classList.add('active');
+      
+      // Confetti explosion
+      const duration = 3000;
+      const end = Date.now() + duration;
+
+      const colors = ['#ff1744', '#ff5252', '#ff80ab', '#ffc1e3'];
+
+      (function frame() {
+        confettiSettings({
+          particleCount: 5,
+          angle: 60,
+          spread: 55,
+          origin: { x: 0 },
+          colors: colors
+        });
+        confettiSettings({
+          particleCount: 5,
+          angle: 120,
+          spread: 55,
+          origin: { x: 1 },
+          colors: colors
+        });
+
+        if (Date.now() < end) {
+          requestAnimationFrame(frame);
+        }
+      }());
+
+      // Big center burst
+      setTimeout(() => {
+        confettiSettings({
+          particleCount: 200,
+          spread: 180,
+          origin: { y: 0.6 },
+          colors: colors
+        });
+      }, 200);
+    });
+
+    // Resize canvas on window resize
+    window.addEventListener('resize', () => {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    });
+  </script>
+</body>
+</html>
